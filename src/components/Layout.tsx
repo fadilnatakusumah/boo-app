@@ -1,3 +1,4 @@
+import { NavbarProvider } from "@/providers/NavbarProvider";
 import { Roboto } from "next/font/google";
 import { PropsWithChildren } from "react";
 import Navbar from "./Navbar";
@@ -11,8 +12,10 @@ function Layout({ children }: PropsWithChildren) {
     <div
       className={`h-screen flex flex-col w-full overflow-x-hidden ${robotoSans.className}`}
     >
-      <Navbar />
-      {children}
+      <NavbarProvider>
+        <Navbar />
+        {children}
+      </NavbarProvider>
     </div>
   );
 }

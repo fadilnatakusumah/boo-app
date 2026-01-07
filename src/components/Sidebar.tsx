@@ -1,3 +1,4 @@
+import { useNavbarContext } from "@/providers/NavbarProvider";
 import { globalStyles } from "@/styles/globals";
 import clsx from "clsx";
 import {
@@ -46,25 +47,48 @@ function SidebarLink({ icon: Icon, text, isCollapsed }: any) {
 }
 
 function Sidebar() {
+  const { toggle } = useNavbarContext();
+
   return (
-    <aside className="w-65 flex flex-col justify-between bg-black h-full px-6 bg-linear-to-tr  from-black to-background">
+    <aside
+      className={clsx(
+        "flex flex-col justify-between bg-black h-full px-6 bg-linear-to-tr from-black to-background",
+        toggle ? "lg:left-0 -left-65 w-0" : "lg:w-65 w-90",
+        "absolute lg:static bottom-0 h-full"
+      )}
+    >
       <div>
         <ul className="list-none m-0 p-0">
           {mainLinks.map((link) => (
-            <SidebarLink key={link.text} icon={link.icon} text={link.text} />
+            <SidebarLink
+              key={link.text}
+              icon={link.icon}
+              text={link.text}
+              isCollapsed={toggle}
+            />
           ))}
         </ul>
 
         <ul className="list-none mt-7">
           {secondaryLinks.map((link) => (
-            <SidebarLink key={link.text} icon={link.icon} text={link.text} />
+            <SidebarLink
+              key={link.text}
+              icon={link.icon}
+              text={link.text}
+              isCollapsed={toggle}
+            />
           ))}
         </ul>
       </div>
 
       {/* Sidebar Footer */}
       <div className="py-4">
-        <div className="flex items-center gap-6 mb-5">
+        <div
+          className={clsx(
+            "flex items-center gap-6 mb-5",
+            toggle && "flex-col items-center justify-center ml-3"
+          )}
+        >
           <div className="rounded-full shadow-light p-2 transition-all hover:scale-105 cursor-pointer">
             <Play size={18} />
           </div>
@@ -73,11 +97,21 @@ function Sidebar() {
           </div>
         </div>
 
-        <div className="px-3 py-2 transition-all hover:scale-105 text-sm shadow-light w-min rounded-3xl mb-6">
-          English
+        <div
+          className={clsx(
+            "px-3 py-2 transition-all hover:scale-105 text-sm shadow-light w-min rounded-3xl mb-6",
+            toggle && "-ml-2"
+          )}
+        >
+          {toggle ? "en" : "English"}
         </div>
 
-        <div className="text-sm flex text-disabled items-center">
+        <div
+          className={clsx(
+            "text-sm flex text-disabled items-center",
+            toggle && "hidden"
+          )}
+        >
           We stand for love.
           <Heart
             className="ml-2"
@@ -87,7 +121,7 @@ function Sidebar() {
           />
         </div>
 
-        <ul className="flex gap-2">
+        <ul className={clsx("flex gap-2", toggle && "hidden")}>
           {footerLinks.map((item) => (
             <li key={item} className="text-disabled text-sm py-2">
               {item}
@@ -95,7 +129,7 @@ function Sidebar() {
           ))}
         </ul>
 
-        <div className="text-disabled text-sm">
+        <div className={clsx("text-disabled text-sm", toggle && "hidden")}>
           © 2026 Boo Enterprises, Inc.
         </div>
       </div>
