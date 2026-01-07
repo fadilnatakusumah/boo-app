@@ -15,7 +15,7 @@ export default function Home({
       <Sidebar />
       <Tags universes={universes} />
       <Feed posts={posts} questionOfTheDay={questionOfTheDay} />
-      <RelatedPost />
+      <RelatedPost  questions={questions}/>
     </main>
   );
 }

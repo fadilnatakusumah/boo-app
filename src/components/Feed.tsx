@@ -6,8 +6,6 @@ import { globalStyles } from "@/styles/globals";
 import { Post } from "@/pages/api/posts";
 
 function Feed({ questionOfTheDay, posts }: any) {
-  console.log("🚀 ~ Feed ~ posts:", posts);
-  console.log("🚀 ~ Feed ~ questionOfTheDay:", questionOfTheDay);
   return (
     <section
       className="px-4 pt-4 h-full grow max-h-[90vh] overflow-y-scroll"
