@@ -47,7 +47,7 @@ function SidebarLink({ icon: Icon, text, isCollapsed }: any) {
 
 function Sidebar() {
   return (
-    <aside className="w-65 flex flex-col justify-between bg-black h-full px-6">
+    <aside className="w-65 flex flex-col justify-between bg-black h-full px-6 bg-linear-to-tr  from-black to-background">
       <div>
         <ul className="list-none m-0 p-0">
           {mainLinks.map((link) => (
