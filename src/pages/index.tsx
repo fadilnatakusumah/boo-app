@@ -21,18 +21,22 @@ export default function Home({
 }
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const universes = await fetch("http://localhost:3000/api/tags");
+  const baseURL = process.env.NEXT_PUBLIC_VERCEL_URL
+    ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`
+    : "http://localhost:3000";
+
+  const universes = await fetch(`${baseURL}/api/tags`);
   const dataUniverses = await universes.json();
 
   const questionOfTheDay = await fetch(
-    "http://localhost:3000/api/question-of-the-day"
+    `${baseURL}/api/question-of-the-day`
   );
   const dataQuestionOfTheDay = await questionOfTheDay.json();
 
-  const questions = await fetch("http://localhost:3000/api/questions");
+  const questions = await fetch(`${baseURL}/api/questions`);
   const dataQuestions = await questions.json();
 
-  const posts = await fetch("http://localhost:3000/api/posts");
+  const posts = await fetch(`${baseURL}/api/posts`);
   const dataPosts = await posts.json();
 
   return {
